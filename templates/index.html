@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroMath Invaders — Arcade Matemático Adaptativo</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◈</span>
+        <div>
+          <h1>ASTROMATH INVADERS</h1>
+          <p class="brand-sub">Space Invaders + Galaga · Currículo Progresivo 30 Niveles · Motor DDA</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-view="play" type="button">Arcade</button>
+        <button class="nav-btn" data-view="highscores" type="button">Récords</button>
+        <button class="nav-btn" data-view="analytics" type="button">Analítica</button>
+      </nav>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 1: ARCADE JUGABLE                                   -->
+    <!-- ========================================================= -->
+    <main id="view-play" class="view-section active">
+      <!-- Panel de configuración de partida -->
+      <section class="control-bar" aria-label="Configuración de misión">
+        <div class="control-group">
+          <label for="playerAlias">Piloto</label>
+          <input id="playerAlias" type="text" value="NovaPilot" maxlength="24" placeholder="Tu alias" />
+        </div>
+
+        <div class="control-group">
+          <label for="modeSelect">Sector Matemático</label>
+          <select id="modeSelect">
+            <option value="basico">Básico — Aritmética</option>
+            <option value="intermedio">Intermedio — Álgebra Básica</option>
+            <option value="avanzado">Avanzado — Probabilidad y Estadística</option>
+          </select>
+        </div>
+
+        <div class="control-group control-small">
+          <label for="levelSelect">Nivel</label>
+          <select id="levelSelect">
+            <option value="1">N1</option>
+            <option value="2">N2</option>
+            <option value="3">N3</option>
+            <option value="4">N4</option>
+            <option value="5">N5</option>
+            <option value="6">N6</option>
+            <option value="7">N7</option>
+            <option value="8">N8</option>
+            <option value="9">N9</option>
+            <option value="10">N10</option>
+          </select>
+        </div>
+
+        <div class="control-actions">
+          <button id="btnStartGame" class="btn btn-primary" type="button">Iniciar Misión</button>
+          <button id="btnPauseGame" class="btn btn-secondary" type="button" disabled>Pausar</button>
+          <button id="btnToggleAudio" class="btn btn-ghost" type="button" aria-pressed="true">SFX: ON</button>
+        </div>
+      </section>
+
+      <!-- HUD en tiempo real -->
+      <section class="hud-bar" aria-label="Indicadores de nave">
+        <div class="hud-card">
+          <span class="hud-label">SCORE</span>
+          <strong id="hudScore" class="hud-value accent-cyan">00000</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">VIDAS</span>
+          <strong id="hudLives" class="hud-value accent-pink">▲ ▲ ▲</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">SECTOR / NIVEL</span>
+          <strong id="hudModeLevel" class="hud-value">BÁSICO · N1</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">MOTOR DDA</span>
+          <strong id="hudDdaBadge" class="dda-badge dda-equilibrado">1.00x · EQUILIBRADO</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">PRECISIÓN</span>
+          <strong id="hudAccuracy" class="hud-value">0%</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">RACHA MATH</span>
+          <strong id="hudStreak" class="hud-value accent-green">0</strong>
+        </div>
+      </section>
+
+      <p id="hudDdaFeedback" class="dda-banner">
+        Listo para despegar. Destruye la oleada invasora para activar la Estación Matemática.
+      </p>
+
+      <!-- Escenario Canvas 60 FPS -->
+      <div class="stage-wrapper">
+        <canvas id="gameCanvas" width="840" height="560" aria-label="Tablero arcade AstroMath Invaders"></canvas>
+
+        <!-- Overlay de inicio / pausa / fin de partida -->
+        <div id="canvasOverlay" class="canvas-overlay">
+          <div class="overlay-card">
+            <h2 id="overlayTitle">ASTROMATH INVADERS</h2>
+            <p id="overlaySubtitle">
+              Combate oleadas estilo Space Invaders + picadas Galaga y supera la Estación Matemática al final de cada nivel.
+            </p>
+            <div id="overlayStats" class="overlay-stats hidden"></div>
+            <div class="overlay-actions">
+              <button id="btnOverlayPrimary" class="btn btn-primary" type="button">Despegar Ahora</button>
+              <button id="btnSaveHighscore" class="btn btn-accent hidden" type="button">Guardar Récord</button>
+              <button id="btnOverlaySecondary" class="btn btn-secondary hidden" type="button">Ver Analítica</button>
+            </div>
+            <p class="controls-hint">
+              Teclado: <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> mover · <kbd>Espacio</kbd> disparar · <kbd>P</kbd> pausar
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles táctiles opcionales para pantallas pequeñas -->
+      <div class="touch-controls" aria-label="Controles táctiles">
+        <button id="btnTouchLeft" class="btn btn-secondary touch-btn" type="button">◀ IZQ</button>
+        <button id="btnTouchFire" class="btn btn-primary touch-btn touch-fire" type="button">⚡ DISPARAR</button>
+        <button id="btnTouchRight" class="btn btn-secondary touch-btn" type="button">DER ▶</button>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 2: RÉCORDS                                          -->
+    <!-- ========================================================= -->
+    <section id="view-highscores" class="view-section">
+      <div class="panel-header">
+        <div>
+          <h2>Salón de Récords Galácticos</h2>
+          <p class="muted">Puntuaciones verificadas guardadas en <code>data/highscores.json</code>.</p>
+        </div>
+        <div class="filter-bar">
+          <select id="hsModeFilter" aria-label="Filtrar récords por modo">
+            <option value="">Todos los modos</option>
+            <option value="basico">Básico</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+          <button id="btnRefreshHighscores" class="btn btn-secondary" type="button">Actualizar</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Piloto</th>
+              <th>Modo</th>
+              <th>Nivel</th>
+              <th>Score</th>
+              <th>Índice Dominio</th>
+              <th>Fecha (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="highscoresBody">
+            <tr>
+              <td colspan="7" class="empty-cell">Sin récords registrados todavía.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 3: ANALÍTICA                                        -->
+    <!-- ========================================================= -->
+    <section id="view-analytics" class="view-section">
+      <div class="panel-header">
+        <div>
+          <h2>Centro de Telemetría y Analítica</h2>
+          <p class="muted">Métricas procesadas en tiempo real con Pandas y NumPy desde <code>data/telemetry.csv</code>.</p>
+        </div>
+        <div class="filter-bar">
+          <input id="anAliasFilter" type="text" placeholder="Filtrar por piloto..." maxlength="24" />
+          <select id="anModeFilter" aria-label="Filtrar analítica por modo">
+            <option value="">Todos los modos</option>
+            <option value="basico">Básico</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+          <button id="btnRefreshAnalytics" class="btn btn-primary" type="button">Analizar</button>
+        </div>
+      </div>
+
+      <!-- Tarjetas KPI -->
+      <div class="kpi-grid">
+        <article class="kpi-card highlight">
+          <span class="kpi-label">Índice de Dominio</span>
+          <strong id="kpiMastery" class="kpi-value">0 / 100</strong>
+          <small class="muted">Acierto (60%) · Velocidad (25%) · Sin pistas (15%)</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Acierto Matemático Global</span>
+          <strong id="kpiMathAcc" class="kpi-value">0%</strong>
+          <small id="kpiRecords" class="muted">0 retos registrados</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Tiempo Math (Prom / Med / P90)</span>
+          <strong id="kpiMathTime" class="kpi-value">0s / 0s / 0s</strong>
+          <small class="muted">Segundos por estación matemática</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Precisión Disparo Arcade</span>
+          <strong id="kpiShotAcc" class="kpi-value">0%</strong>
+          <small id="kpiHintRate" class="muted">Uso de pistas: 0%</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Tema Más Fuerte</span>
+          <strong id="kpiStrongest" class="kpi-value kpi-topic accent-green">—</strong>
+          <small class="muted">Mayor tasa de dominio</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Tema Más Débil</span>
+          <strong id="kpiWeakest" class="kpi-value kpi-topic accent-pink">—</strong>
+          <small class="muted">Prioridad de práctica</small>
+        </article>
+      </div>
+
+      <!-- Desglose por modo -->
+      <h3 class="section-subtitle">Desempeño por Sector</h3>
+      <div id="modeBreakdownGrid" class="mode-breakdown-grid"></div>
+
+      <!-- Dominio por tema -->
+      <h3 class="section-subtitle">Mapa de Dominio por Tema (<code>topic_mastery_map</code>)</h3>
+      <div id="topicMasteryList" class="topic-mastery-card">
+        <p class="muted">Completa al menos una estación matemática para visualizar el mapa de dominio.</p>
+      </div>
+
+      <!-- Telemetría reciente -->
+      <h3 class="section-subtitle">Últimos Registros de Telemetría</h3>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Piloto</th>
+              <th>Modo / Nivel</th>
+              <th>Tema</th>
+              <th>Correcto</th>
+              <th>Tiempo Math</th>
+              <th>Pista</th>
+              <th>DDA</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="recentRecordsBody">
+            <tr>
+              <td colspan="8" class="empty-cell">Sin datos de telemetría todavía.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ESTACIÓN MATEMÁTICA (MICRO-LECCIÓN -> RETO -> PISTA)-->
+  <!-- ========================================================= -->
+  <div id="mathModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mathModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="mathModalBadge" class="badge-pill">ESTACIÓN MATEMÁTICA · N1</span>
+          <h2 id="mathModalTitle">Desbloquea el Siguiente Sector</h2>
+          <p id="mathModalTopic" class="muted">Tema: —</p>
+        </div>
+        <div class="modal-meta">
+          <span id="mathTimerDisplay" class="timer-pill">00.0s</span>
+          <span id="mathAttemptsInfo" class="attempts-pill">Intentos: 0 / 3</span>
+        </div>
+      </div>
+
+      <!-- Paso 1: Micro-lección -->
+      <section class="math-box lesson-box">
+        <h3>1. Micro-lección</h3>
+        <p id="mathMicroLesson">—</p>
+      </section>
+
+      <!-- Paso 2: Reto -->
+      <section class="math-box challenge-box">
+        <h3>2. Reto de Navegación</h3>
+        <pre id="mathEnunciado" class="challenge-statement">—</pre>
+        <p id="mathToleranceNote" class="tolerance-note"></p>
+      </section>
+
+      <!-- Paso 3: Pista bajo demanda -->
+      <div class="hint-row">
+        <button id="btnShowHint" class="btn btn-ghost btn-sm" type="button">Mostrar Pista (-25% bono)</button>
+      </div>
+      <div id="mathHintBox" class="math-box hint-box hidden"></div>
+
+      <!-- Formulario de respuesta -->
+      <form id="mathAnswerForm" class="answer-form" autocomplete="off">
+        <label for="mathAnswerInput" class="sr-only">Tu respuesta numérica</label>
+        <input
+          id="mathAnswerInput"
+          type="text"
+          inputmode="decimal"
+          placeholder="Escribe tu respuesta (ej. 12, -4.5 o 3/4)"
+          required
+        />
+        <button id="btnSubmitMath" class="btn btn-primary" type="submit">Verificar</button>
+        <button id="btnGiveUpMath" class="btn btn-danger-outline" type="button">Ver Solución</button>
+      </form>
+
+      <!-- Retroalimentación + Explicación paso a paso + DDA -->
+      <div id="mathFeedbackBox" class="feedback-box hidden"></div>
+      <pre id="mathExplanationBox" class="explanation-box hidden"></pre>
+      <div id="mathDdaBox" class="dda-update-box hidden"></div>
+
+      <div class="modal-footer">
+        <button id="btnNextWave" class="btn btn-primary hidden" type="button">Continuar a la Siguiente Oleada</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/game.js"></script>
+</body>
+</html>

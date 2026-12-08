@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "juego": "AstroMath Invaders",
+    "idioma": "es-419",
+    "version": "1.0.0"
+  },
+  "pantalla_inicio": {
+    "titulo": "AstroMath Invaders",
+    "subtitulo": "Defiende la galaxia con reflejos de salón arcade y precisión matemática.",
+    "saludo_piloto": "¡Bienvenido a cabina, Piloto! El radar detecta nuevas oleadas en camino.",
+    "cta_iniciar": "Iniciar misión",
+    "cta_controles": "Controles de nave",
+    "cta_records": "Salón de récords",
+    "etiqueta_nuevo_record": "¡Nuevo récord!",
+    "etiqueta_mejor_puntaje": "Mejor puntaje: {puntaje} pts"
+  },
+  "selector_modos": {
+    "titulo": "Elige tu sector de vuelo",
+    "subtitulo": "Cada sector incluye 10 oleadas progresivas adaptadas a tu ritmo.",
+    "modos": {
+      "basico": {
+        "nombre": "Sector Básico: Aritmética",
+        "etiqueta": "10 niveles",
+        "descripcion": "Entrena sumas, restas, multiplicaciones, divisiones exactas y jerarquía de operaciones a velocidad arcade.",
+        "cta": "Despegar en Básico"
+      },
+      "intermedio": {
+        "nombre": "Sector Intermedio: Álgebra Básica",
+        "etiqueta": "10 niveles",
+        "descripcion": "Simplifica expresiones y despeja incógnitas en ecuaciones lineales para potenciar tus escudos.",
+        "cta": "Despegar en Intermedio"
+      },
+      "avanzado": {
+        "nombre": "Sector Avanzado: Probabilidad y Estadística",
+        "etiqueta": "10 niveles",
+        "descripcion": "Calcula probabilidades simples, promedios y medianas para anticipar el patrón de la flota enemiga.",
+        "cta": "Despegar en Avanzado"
+      }
+    }
+  },
+  "controles": {
+    "titulo": "Controles de la nave",
+    "subtitulo": "Comandos rápidos para el combate y la estación matemática.",
+    "acciones": {
+      "mover": {
+        "teclas": ["←", "→", "A", "D"],
+        "descripcion": "Desplazar la nave lateralmente"
+      },
+      "disparar": {
+        "teclas": ["Espacio"],
+        "descripcion": "Disparar cañón láser"
+      },
+      "pausa": {
+        "teclas": ["P", "Esc"],
+        "descripcion": "Pausar la misión"
+      },
+      "enviar_respuesta": {
+        "teclas": ["Enter"],
+        "descripcion": "Confirmar respuesta matemática"
+      },
+      "usar_pista": {
+        "teclas": ["H"],
+        "descripcion": "Solicitar pista de apoyo"
+      }
+    }
+  },
+  "transicion_oleada": [
+    "¡Sector despejado, Piloto! Acopla tu nave en la estación matemática para recargar escudos.",
+    "¡Oleada neutralizada! Resuelve el reto de la estación y asegura tu bono de sector.",
+    "¡Gran maniobra, Piloto! El panel matemático está listo para activar el siguiente salto.",
+    "¡Cielo despejado! Supera el desafío rápido y potencia tus cañones para la próxima oleada.",
+    "¡Flota detenida! Demuestra tu precisión en la estación para avanzar al siguiente nivel."
+  ],
+  "feedback_matematico": {
+    "acierto_normal": [
+      "¡Hiperimpulsor cargado! Dominaste la operación y sumaste +{puntos} pts de bono.",
+      "¡Blanco exacto, Piloto! Cálculo limpio y +{puntos} pts directos a tu marcador.",
+      "¡Escudos al máximo! Tu precisión matemática te otorga +{puntos} pts extra.",
+      "¡Calibración perfecta! Resolviste el reto sin fallos y ganas +{puntos} pts.",
+      "¡Excelente vuelo! Motores recargados y +{puntos} pts añadidos a tu misión."
+    ],
+    "racha_3_mas": [
+      "¡Racha x{racha}, Piloto! Tu precisión imparable activa un bono de +{puntos} pts.",
+      "¡Sobrecarga de energía! Llevas {racha} aciertos seguidos y sumas +{puntos} pts extra.",
+      "¡Nivel leyenda! {racha} retos consecutivos superados: recibes +{puntos} pts de multiplicador.",
+      "¡Imparable en el radar! Racha x{racha} confirmada y +{puntos} pts para tu récord.",
+      "¡Dominio galáctico! Con {racha} aciertos al hilo, aseguras +{puntos} pts de bono."
+    ],
+    "error_con_pista": [
+      "¡Casi lo tienes, Piloto! Activa una pista para ver el camino con claridad.",
+      "Buen intento. Usa la pista de apoyo y ajusta tu cálculo sin prisa.",
+      "Ese disparo rozó el blanco. Prueba con una pista y vuelve a intentarlo.",
+      "Todo gran piloto recalibra su radar. ¿Usamos una pista para resolverlo paso a paso?",
+      "Tus escudos resisten. Revisa la pista de navegación y afina tu siguiente respuesta."
+    ],
+    "superacion_con_pista": [
+      "¡Así se aprende, Piloto! Usaste la pista con estrategia y lograste +{puntos} pts.",
+      "¡Gran ajuste! Apoyarte en una pista fortalece tu cálculo; sumas +{puntos} pts.",
+      "¡Misión recuperada! Pedir guía es de expertos: dominaste el paso y ganas +{puntos} pts."
+    ]
+  },
+  "reporte_analitico_final": {
+    "titulo": "Reporte Analítico de Misión",
+    "subtitulo": "Resumen de vuelo y diagnóstico matemático",
+    "banner_nuevo_record": "¡Nuevo récord registrado en el Salón de la Galaxia!",
+    "etiquetas": {
+      "indice_dominio": "Índice de Dominio",
+      "puntaje_total": "Puntaje final",
+      "precision_disparo": "Precisión de disparo",
+      "precision_matematica": "Precisión matemática",
+      "racha_maxima": "Racha máxima",
+      "tema_a_reforzar": "Tema prioritario"
+    },
+    "diagnosticos": {
+      "principiante": {
+        "rango_min": 0,
+        "rango_max": 49,
+        "nivel": "Principiante",
+        "resumen": "Completaste el vuelo con un Índice de Dominio de {mastery_index}/100. Cada partida entrena tu criterio y afina tus reflejos en cabina.",
+        "recomendacion": "Tu mejor oportunidad de crecimiento está en {weakest_topic}. Vuelve a despegar usando las pistas paso a paso para dominar esta base con confianza.",
+        "cta_recomendada": "Practicar {weakest_topic}"
+      },
+      "en_progreso": {
+        "rango_min": 50,
+        "rango_max": 79,
+        "nivel": "En Progreso",
+        "resumen": "¡Sólido desempeño, Piloto! Lograste un Índice de Dominio de {mastery_index}/100 y ya controlas la mayoría de las maniobras del sector.",
+        "recomendacion": "Para romper tu propio récord, enfoca tu siguiente misión en {weakest_topic}. Un par de rondas limpias en ese frente dispararán tu puntaje.",
+        "cta_recomendada": "Reforzar {weakest_topic}"
+      },
+      "comandante_matematico": {
+        "rango_min": 80,
+        "rango_max": 100,
+        "nivel": "Comandante Matemático",
+        "resumen": "¡Vuelo legendario, Piloto! Cerraste con un Índice de Dominio de {mastery_index}/100, combinando velocidad arcade y precisión matemática sobresaliente.",
+        "recomendacion": "Incluso en la cima conviene pulir detalles: repasa brevemente {weakest_topic} para blindar tu racha en los sectores superiores.",
+        "cta_recomendada": "Desafiar el siguiente sector"
+      }
+    },
+    "acciones": {
+      "reintentar": "Volver a despegar",
+      "cambiar_sector": "Elegir otro sector",
+      "volver_inicio": "Menú principal"
+    }
+  }
+}
